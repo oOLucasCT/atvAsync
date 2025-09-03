@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atividade função async</title>
+</head>
+<body>
+    <header>Viajar mais</header>
+
+    <h1>Escolha um destino:</h1>
+
+    <ul>
+    <li><img src ="salvador.jpg" onclick="mostrar('lugar1')" ></li>
+    <li onclick="mostrar('lugar2')">Natal - RN</li>
+    <li onclick="mostrar('lugar3')">Santiago - Chile</li>
+    <li onclick="mostrar('lugar4')">Buenos Aires - Argentina</li>
+    </ul>
+
+<div id="j"></div>
+
+
+    <footer>© 2025 Viajar Mais.</footer>
+
+    <script>
+
+        async function mostrar(lugar) {
+            try{
+                document.getElementById("j").innerHTML="carregando..."
+        await new Promise (resolve => setTimeout(resolve, 2000))
+
+        const container = document.getElementById("i")
+
+        let mensagem = {
+                "lugar1": "esse é o salvador tlgd ",
+                "lugar2": "esse é o natal tlgd",
+                "lugar3": "esse é o santiago tlgd",
+                "lugar4": "esse é o bueno aires tlgd"
+
+        };
+            document.getElementById("j").innerHTML=mensagem[lugar] 
+                 
+        }
+        catch(erro){
+            document.getElementById("j").innerHTML="erro: "+ erro.message
+        }
+     }
+    </script>
+
+    <style>
+        li{
+            cursor: pointer;
+        }
+    </style>
+
+</body>
+</html>
